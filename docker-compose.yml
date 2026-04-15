@@ -1,0 +1,8 @@
+services:
+  equivalence:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    container_name: equivalence-relation
+    stdin_open: true
+    tty: true

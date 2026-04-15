@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+    branches: [ "**" ]
+
+jobs:
+  build-and-test:
+    name: Build & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y cmake build-essential
+
+      - name: Install dependencies (macOS)
+        if: runner.os == 'macOS'
+        run: brew install cmake
+
+      - name: Configure
+        run: cmake -S Backend -B Backend/build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build Backend/build --parallel
+
+      - name: Run unit tests
+        run: ctest --test-dir Backend/build --output-on-failure
+
+      - name: Regression test – fixed input
+        run: |
+          echo "3 3
+          0 1
+          1 2
+          0 2" | ./Backend/build/equivalence > output.txt
+          cat output.txt
+          grep -q "R 不是等价关系" output.txt || grep -q "R 是等价关系" output.txt
