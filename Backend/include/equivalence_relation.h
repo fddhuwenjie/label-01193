@@ -1,6 +1,6 @@
 /**
  * @file equivalence_relation.h
- * @brief 等价关系类
+ * @brief 等价关系类（门面模式）
  */
 
 #ifndef EQUIVALENCE_RELATION_H
@@ -10,8 +10,17 @@
 #include <set>
 #include <string>
 
+#include "relation_properties.h"
+#include "closure.h"
+#include "partition.h"
+
 /**
- * @brief 等价关系类，用于判断和计算等价关系
+ * @brief 等价关系类，作为门面统一对外暴露接口
+ * 
+ * 内部委托给三个独立模块：
+ * - RelationProperties: 性质检测（自反/对称/传递性）
+ * - Closure: 闭包计算（自反闭包/对称闭包/传递闭包）
+ * - Partition: 等价类划分
  */
 class EquivalenceRelation {
 private:
