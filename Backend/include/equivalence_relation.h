@@ -1,6 +1,6 @@
 /**
  * @file equivalence_relation.h
- * @brief 等价关系类
+ * @brief 等价关系门面类（Facade），统一对外暴露接口
  */
 
 #ifndef EQUIVALENCE_RELATION_H
@@ -11,7 +11,12 @@
 #include <string>
 
 /**
- * @brief 等价关系类，用于判断和计算等价关系
+ * @brief 等价关系门面类，对外提供统一的等价关系操作接口
+ * 
+ * 该类作为门面（Facade）模式的实现，内部委托给三个独立模块：
+ * - RelationProperties: 关系性质检测（自反、对称、传递性）
+ * - Closure: 闭包计算（自反、对称、传递闭包）
+ * - Partition: 等价类划分计算
  */
 class EquivalenceRelation {
 private:
@@ -36,21 +41,25 @@ public:
 
     /**
      * @brief 判断关系是否具有自反性
+     * @return 如果具有自反性返回true，否则返回false
      */
     bool isReflexive() const;
 
     /**
      * @brief 判断关系是否具有对称性
+     * @return 如果具有对称性返回true，否则返回false
      */
     bool isSymmetric() const;
 
     /**
      * @brief 判断关系是否具有传递性
+     * @return 如果具有传递性返回true，否则返回false
      */
     bool isTransitive() const;
 
     /**
      * @brief 判断关系是否为等价关系
+     * @return 如果是等价关系返回true，否则返回false
      */
     bool isEquivalence() const;
 
@@ -84,6 +93,7 @@ public:
 
     /**
      * @brief 打印关系的有序对表示
+     * @param name 关系名称，默认为 "R"
      */
     void printRelation(const std::string& name = "R") const;
 
@@ -94,11 +104,13 @@ public:
 
     /**
      * @brief 获取集合大小
+     * @return 集合大小
      */
     int getSize() const;
 
     /**
      * @brief 获取关系矩阵（只读）
+     * @return 关系矩阵的常量引用
      */
     const std::vector<std::vector<bool>>& getMatrix() const;
 };
