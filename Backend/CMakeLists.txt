@@ -12,6 +12,9 @@ set(LIB_SOURCES
     src/logger.cpp
     src/input_validator.cpp
     src/input_reader.cpp
+    src/relation_properties.cpp
+    src/closure.cpp
+    src/partition.cpp
     src/equivalence_relation.cpp
     src/bell_number.cpp
     src/file_io.cpp
